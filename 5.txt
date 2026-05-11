@@ -1,0 +1,25 @@
+// Write a program to report behaviour of Linux kernel including kernel version, CPU type and CPU information
+// File: kernel.cpp
+
+#include <iostream>
+#include <unistd.h>
+#include <sys/utsname.h>
+using namespace std;
+
+int main() {
+    struct utsname info;
+    uname(&info);
+
+    cout << "Kernel Version: " << info.release << endl;
+    cout << "CPU Type: " << info.machine << endl;
+    cout << "OS Name: " << info.sysname << endl;
+    cout << "Node Name: " << info.nodename << endl;
+    cout << "OS Version: " << info.version << endl;
+
+    return 0;
+}
+
+
+#run
+g++ kernel.cpp -o kernel
+./kernel

@@ -1,0 +1,25 @@
+// Write a program to report behaviour of Linux kernel including information on
+// configured memory, amount of free and used memory. (Memory information)
+// File: memory.cpp
+
+#include <iostream>
+#include <sys/sysinfo.h>
+using namespace std;
+
+int main() {
+    struct sysinfo info;
+    sysinfo(&info);
+
+    cout << "Total RAM: " << info.totalram / (1024 * 1024) << " MB" << endl;
+    cout << "Free RAM: " << info.freeram / (1024 * 1024) << " MB" << endl;
+    cout << "Used RAM: " << (info.totalram - info.freeram) / (1024 * 1024) << " MB" << endl;
+    cout << "Total Swap: " << info.totalswap / (1024 * 1024) << " MB" << endl;
+    cout << "Free Swap: " << info.freeswap / (1024 * 1024) << " MB" << endl;
+
+    return 0;
+}
+
+
+#run
+g++ memory.cpp -o memory
+./memory

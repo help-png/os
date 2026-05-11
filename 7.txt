@@ -1,0 +1,38 @@
+// Write a program to copy files using system calls
+// File: copyfile.cpp
+
+#include <iostream>
+#include <fcntl.h>
+#include <unistd.h>
+using namespace std;
+
+int main() {
+    int source = open("source.txt", O_RDONLY);
+    int dest = open("dest.txt", O_WRONLY | O_CREAT, 0644);
+
+    char buffer[1024];
+    int bytesRead;
+
+    while ((bytesRead = read(source, buffer, sizeof(buffer))) > 0) {
+        write(dest, buffer, bytesRead);
+    }
+
+    cout << "File copied successfully" << endl;
+
+    close(source);
+    close(dest);
+
+    return 0;
+}
+
+
+#run
+# first create a source file
+echo "Hello this is source file" > source.txt
+
+# compile and run
+g++ copyfile.cpp -o copyfile
+./copyfile
+
+# verify copy
+cat dest.txt

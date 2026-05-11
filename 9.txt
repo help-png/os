@@ -1,0 +1,60 @@
+// Write a program to implement Shortest Job First (SJF) scheduling algorithm
+// File: sjf.cpp
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of processes: ";
+    cin >> n;
+
+    int pid[n], bt[n], wt[n], tat[n];
+
+    for (int i = 0; i < n; i++) {
+        pid[i] = i + 1;
+        cout << "Enter burst time for process " << pid[i] << ": ";
+        cin >> bt[i];
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (bt[j] > bt[j + 1]) {
+                swap(bt[j], bt[j + 1]);
+                swap(pid[j], pid[j + 1]);
+            }
+        }
+    }
+
+    wt[0] = 0;
+
+    for (int i = 1; i < n; i++) {
+        wt[i] = wt[i - 1] + bt[i - 1];
+    }
+
+    for (int i = 0; i < n; i++) {
+        tat[i] = wt[i] + bt[i];
+    }
+
+    cout << "\nProcess\tBurst Time\tWaiting Time\tTurnaround Time" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << "P" << pid[i] << "\t" << bt[i] << "\t\t" << wt[i] << "\t\t" << tat[i] << endl;
+    }
+
+    float avgWt = 0, avgTat = 0;
+    for (int i = 0; i < n; i++) {
+        avgWt += wt[i];
+        avgTat += tat[i];
+    }
+
+    cout << "\nAverage Waiting Time: " << avgWt / n << endl;
+    cout << "Average Turnaround Time: " << avgTat / n << endl;
+
+    return 0;
+}
+
+
+
+#run
+g++ sjf.cpp -o sjf
+./sjf

@@ -1,0 +1,60 @@
+# wc - word count of a file
+wc file.txt
+
+# clear - clears the terminal screen
+clear
+
+# cal - displays calendar
+cal
+
+# who - shows who is logged in
+who
+
+# date - displays current date and time
+date
+
+# pwd - print working directory
+pwd
+
+# cat - display file content
+cat file.txt
+
+# cp - copy file
+cp file.txt file2.txt
+
+# rm - remove file
+rm file2.txt
+
+# mv - rename or move file
+mv file.txt newfile.txt
+
+# cmp - compare two files byte by byte
+cmp file1.txt file2.txt
+
+# comm - compare two sorted files line by line
+comm file1.txt file2.txt
+
+# diff - show differences between two files
+diff file1.txt file2.txt
+
+# find - find a file by name
+find . -name "file.txt"
+
+# grep - search for a word in a file
+grep "hello" file.txt
+
+# awk - print specific column from a file
+awk '{print $1}' file.txt
+
+# mkdir - make a new directory
+mkdir mydir
+
+# cd - change into that directory
+cd mydir
+
+# ls - list files in directory
+ls
+
+# rmdir - remove the directory (go back first)
+cd ..
+rmdir mydir

@@ -1,0 +1,60 @@
+#(i)
+#fork
+#include <iostream>
+#include <unistd.h>
+using namespace std;
+
+int main() {
+    pid_t pid = fork();
+    if (pid == 0)
+        cout << "Child Process PID: " << getpid() << endl;
+    else
+        cout << "Parent Process PID: " << getpid() << endl;
+    return 0;
+}
+#run
+g++ fork.cpp -o fork
+./fork
+
+
+#bash
+# ps - list all running processes
+ps
+
+# sleep - sleep for 5 seconds
+sleep 5
+
+# kill - kill a process
+kill 1234
+
+
+
+
+
+
+#(ii)
+# Output Redirection - save output to file
+ls > output.txt
+
+# Input Redirection - read input from file
+cat < output.txt
+
+# Append - add to existing file
+echo "hello" >> output.txt
+
+# Pipe - output of one command goes into another
+ls | wc -l
+
+
+
+
+
+#(iii)
+# chmod - change file permissions
+chmod 755 file.txt
+
+# chown - change file owner
+chown username file.txt
+
+# chgrp - change file group
+chgrp groupname file.txt

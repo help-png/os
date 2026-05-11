@@ -1,0 +1,124 @@
+// Write a program to implement first-fit, best-fit and worst-fit allocation strategies
+// File: memoryalloc.cpp
+
+#include <iostream>
+using namespace std;
+
+void firstFit(int blocks[], int m, int processes[], int n) {
+    int allocation[n];
+    for (int i = 0; i < n; i++)
+        allocation[i] = -1;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            if (blocks[j] >= processes[i]) {
+                allocation[i] = j;
+                blocks[j] -= processes[i];
+                break;
+            }
+        }
+    }
+
+    cout << "\nFirst Fit Allocation:" << endl;
+    cout << "Process\tSize\tBlock" << endl;
+    for (int i = 0; i < n; i++) {
+        if (allocation[i] != -1)
+            cout << "P" << i + 1 << "\t" << processes[i] << "\t" << allocation[i] + 1 << endl;
+        else
+            cout << "P" << i + 1 << "\t" << processes[i] << "\tNot Allocated" << endl;
+    }
+}
+
+void bestFit(int blocks[], int m, int processes[], int n) {
+    int allocation[n];
+    for (int i = 0; i < n; i++)
+        allocation[i] = -1;
+
+    for (int i = 0; i < n; i++) {
+        int bestIdx = -1;
+        for (int j = 0; j < m; j++) {
+            if (blocks[j] >= processes[i]) {
+                if (bestIdx == -1 || blocks[j] < blocks[bestIdx])
+                    bestIdx = j;
+            }
+        }
+        if (bestIdx != -1) {
+            allocation[i] = bestIdx;
+            blocks[bestIdx] -= processes[i];
+        }
+    }
+
+    cout << "\nBest Fit Allocation:" << endl;
+    cout << "Process\tSize\tBlock" << endl;
+    for (int i = 0; i < n; i++) {
+        if (allocation[i] != -1)
+            cout << "P" << i + 1 << "\t" << processes[i] << "\t" << allocation[i] + 1 << endl;
+        else
+            cout << "P" << i + 1 << "\t" << processes[i] << "\tNot Allocated" << endl;
+    }
+}
+
+void worstFit(int blocks[], int m, int processes[], int n) {
+    int allocation[n];
+    for (int i = 0; i < n; i++)
+        allocation[i] = -1;
+
+    for (int i = 0; i < n; i++) {
+        int worstIdx = -1;
+        for (int j = 0; j < m; j++) {
+            if (blocks[j] >= processes[i]) {
+                if (worstIdx == -1 || blocks[j] > blocks[worstIdx])
+                    worstIdx = j;
+            }
+        }
+        if (worstIdx != -1) {
+            allocation[i] = worstIdx;
+            blocks[worstIdx] -= processes[i];
+        }
+    }
+
+    cout << "\nWorst Fit Allocation:" << endl;
+    cout << "Process\tSize\tBlock" << endl;
+    for (int i = 0; i < n; i++) {
+        if (allocation[i] != -1)
+            cout << "P" << i + 1 << "\t" << processes[i] << "\t" << allocation[i] + 1 << endl;
+        else
+            cout << "P" << i + 1 << "\t" << processes[i] << "\tNot Allocated" << endl;
+    }
+}
+
+int main() {
+    int m, n;
+
+    cout << "Enter number of memory blocks: ";
+    cin >> m;
+    int blocks[m];
+    for (int i = 0; i < m; i++) {
+        cout << "Enter size of block " << i + 1 << ": ";
+        cin >> blocks[i];
+    }
+
+    cout << "Enter number of processes: ";
+    cin >> n;
+    int processes[n];
+    for (int i = 0; i < n; i++) {
+        cout << "Enter size of process " << i + 1 << ": ";
+        cin >> processes[i];
+    }
+
+    int b1[m], b2[m], b3[m];
+    for (int i = 0; i < m; i++)
+        b1[i] = b2[i] = b3[i] = blocks[i];
+
+    firstFit(b1, m, processes, n);
+    bestFit(b2, m, processes, n);
+    worstFit(b3, m, processes, n);
+
+    return 0;
+}
+
+
+
+#run
+g++ memoryalloc.cpp -o memoryalloc
+./memoryalloc

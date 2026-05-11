@@ -1,0 +1,97 @@
+// Write a program using fork() and/or exec() where parent and child execute:
+// i. same program, same code
+// File: same.cpp
+
+#include <iostream>
+#include <unistd.h>
+using namespace std;
+
+int main() {
+    pid_t pid = fork();
+    if (pid == 0)
+        cout << "Child process running same code, PID: " << getpid() << endl;
+    else
+        cout << "Parent process running same code, PID: " << getpid() << endl;
+    return 0;
+}
+
+#run
+g++ same.cpp -o same
+./same
+
+
+
+
+
+
+
+
+
+
+// ii. same program, different code
+// File: different.cpp
+
+#include <iostream>
+#include <unistd.h>
+using namespace std;
+
+int main() {
+    pid_t pid = fork();
+    if (pid == 0) {
+        cout << "Child process running different code, PID: " << getpid() << endl;
+        cout << "Child is doing its own task" << endl;
+    }
+    else {
+        cout << "Parent process running different code, PID: " << getpid() << endl;
+        cout << "Parent is doing its own task" << endl;
+    }
+    return 0;
+}
+
+#run
+g++ different.cpp -o different
+./different
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// iii. before terminating, the parent waits for the child to finish its task
+// File: wait.cpp
+
+#include <iostream>
+#include <unistd.h>
+#include <sys/wait.h>
+using namespace std;
+
+int main() {
+    pid_t pid = fork();
+    if (pid == 0) {
+        cout << "Child process started, PID: " << getpid() << endl;
+        sleep(3);
+        cout << "Child process finished" << endl;
+    }
+    else {
+        cout << "Parent waiting for child to finish..." << endl;
+        wait(NULL);
+        cout << "Child finished, Parent terminating now" << endl;
+    }
+    return 0;
+}
+
+#run
+g++ wait.cpp -o wait
+./wait

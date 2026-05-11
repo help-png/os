@@ -1,0 +1,41 @@
+// Write a program to calculate sum of n numbers using Pthreads
+// File: pthreads.cpp
+
+#include <iostream>
+#include <pthread.h>
+using namespace std;
+
+int n;
+int arr[100];
+int totalSum = 0;
+
+void* calculateSum(void* arg) {
+    for (int i = 0; i < n; i++) {
+        totalSum += arr[i];
+    }
+    return NULL;
+}
+
+int main() {
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++) {
+        cout << "Enter element " << i + 1 << ": ";
+        cin >> arr[i];
+    }
+
+    pthread_t thread;
+    pthread_create(&thread, NULL, calculateSum, NULL);
+    pthread_join(thread, NULL);
+
+    cout << "Sum = " << totalSum << endl;
+
+    return 0;
+}
+
+
+
+#run
+g++ pthreads.cpp -o pthreads -lpthread
+./pthreads
